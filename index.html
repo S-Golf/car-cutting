@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ทรัพย์สุวรรณยานยนต์ — รับซื้อรถมือสอง ซากรถ และจำหน่ายอะไหล่</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg: oklch(0.972 0.011 72);
+  --surface: oklch(0.995 0.006 84);
+  --surface-2: oklch(0.955 0.014 70);
+  --ink: oklch(0.255 0.018 58);
+  --ink-soft: oklch(0.40 0.02 55);
+  --muted: oklch(0.55 0.022 58);
+  --line: oklch(0.895 0.012 70);
+  --line-soft: oklch(0.93 0.01 72);
+  --brand: oklch(0.655 0.155 50);
+  --brand-d: oklch(0.575 0.15 48);
+  --brand-wash: oklch(0.93 0.045 62);
+  --eco: oklch(0.58 0.075 152);
+  --eco-wash: oklch(0.93 0.03 152);
+  --dark: oklch(0.255 0.02 56);
+  --dark-2: oklch(0.305 0.022 54);
+  --on-dark: oklch(0.95 0.012 76);
+  --on-dark-soft: oklch(0.78 0.018 70);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px oklch(0.3 0.02 60 / 0.06), 0 2px 6px oklch(0.3 0.02 60 / 0.05);
+  --shadow-md: 0 6px 20px oklch(0.3 0.02 60 / 0.08), 0 2px 6px oklch(0.3 0.02 60 / 0.05);
+  --shadow-lg: 0 20px 50px oklch(0.3 0.02 60 / 0.12);
+  --maxw: 1200px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:"IBM Plex Sans Thai",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-weight:400;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.display{font-family:"Anuphan",sans-serif;font-weight:600;line-height:1.18;letter-spacing:-0.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+@media(max-width:760px){.section{padding:64px 0}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:"Anuphan",sans-serif;font-weight:600;font-size:16px;
+  padding:14px 26px;border-radius:999px;border:1.5px solid transparent;
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:oklch(0.99 0.01 80);box-shadow:0 6px 18px oklch(0.655 0.155 50 / 0.32)}
+.btn-primary:hover{background:var(--brand-d);transform:translateY(-2px);box-shadow:0 10px 24px oklch(0.655 0.155 50 / 0.38)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-d);background:var(--surface)}
+.btn-light{background:var(--on-dark);color:var(--dark)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* ---------- header ---------- */
+.header{
+  position:sticky;top:0;z-index:60;
+  background:oklch(0.972 0.011 72 / 0.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.header.scrolled{border-bottom-color:var(--line);box-shadow:var(--shadow-sm)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Anuphan",sans-serif;font-weight:700;font-size:17px;letter-spacing:-0.01em;white-space:nowrap;flex:none}
+.brand .logo{
+  width:40px;height:40px;flex:none;
+  display:grid;place-items:center;position:relative;
+}
+.brand .logo svg{width:40px;height:40px}
+.brand small{display:block;font-family:"IBM Plex Sans Thai";font-weight:400;font-size:11px;color:var(--muted);letter-spacing:0.04em;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:8px 11px;border-radius:999px;font-size:14.5px;color:var(--ink-soft);font-weight:500;transition:color .15s,background .15s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-cta{display:flex;align-items:center;gap:8px;margin-left:4px;flex:none}
+.hamburger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;align-items:center;justify-content:center;flex:none}
+.hamburger span{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:.2s}
+.hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:.2s}
+.hamburger span::before{top:-6px}.hamburger span::after{top:6px}
+.hamburger.open span{background:transparent}
+.hamburger.open span::before{top:0;transform:rotate(45deg)}
+.hamburger.open span::after{top:0;transform:rotate(-45deg)}
+
+/* tablet range: hide CTA button, keep nav links */
+@media(max-width:1100px) and (min-width:761px){
+  .nav-cta .btn{display:none}
+  .nav-links a{padding:7px 9px;font-size:13.5px}
+}
+@media(max-width:760px){
+  .nav-links,.nav-cta .btn{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:block}
+  .brand{font-size:15px}
+  .brand small{display:none}
+}
+.mobile-menu{
+  display:none;position:fixed;inset:72px 0 auto 0;z-index:55;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  padding:14px 24px 22px;box-shadow:var(--shadow-md);
+  transform:translateY(-12px);opacity:0;pointer-events:none;transition:.22s ease;
+}
+.mobile-menu.show{transform:none;opacity:1;pointer-events:auto}
+.mobile-menu a{display:block;padding:13px 10px;font-size:17px;font-weight:500;border-bottom:1px solid var(--line-soft);color:var(--ink-soft)}
+.mobile-menu a:last-of-type{border-bottom:none}
+.mobile-menu .btn{width:100%;justify-content:center;margin-top:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:74px 0 84px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;top:-200px;right:-160px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle at center,var(--brand-wash),transparent 68%);opacity:.7;z-index:0;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:"IBM Plex Sans Thai";font-weight:500;font-size:14px;letter-spacing:.02em;
+  color:var(--brand-d);background:var(--brand-wash);
+  padding:7px 15px;border-radius:999px;margin-bottom:22px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px oklch(0.655 0.155 50 / 0.18)}
+.hero h1{font-size:clamp(34px,5vw,58px);font-weight:700;letter-spacing:-0.02em}
+.hero h1 .hl{color:var(--brand-d);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:12px;background:var(--brand-wash);z-index:-1;border-radius:4px}
+.hero p.lead{font-size:18.5px;color:var(--ink-soft);max-width:520px;margin:22px 0 32px;font-weight:300}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-trust{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
+.hero-trust .ht{display:flex;align-items:center;gap:11px}
+.hero-trust .ht .ic{width:40px;height:40px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand-d);flex:none;box-shadow:var(--shadow-sm)}
+.hero-trust .ht .ic svg{width:21px;height:21px}
+.hero-trust .ht b{font-family:"Anuphan";font-weight:600;font-size:15px;display:block;line-height:1.3}
+.hero-trust .ht span{font-size:12.5px;color:var(--muted)}
+
+.hero-visual{position:relative}
+.hero-visual .ph{height:430px;border-radius:22px}
+.hero-visual .ph-slot{display:block;width:100%;height:430px;border-radius:22px;box-shadow:var(--shadow-md)}
+.hero-badge{
+  position:absolute;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:13px;
+}
+.hero-badge.b1{left:-22px;bottom:54px}
+.hero-badge.b2{right:-14px;top:34px}
+.hero-badge .bic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none}
+.hero-badge.b1 .bic{background:var(--eco-wash);color:var(--eco)}
+.hero-badge.b2 .bic{background:var(--brand-wash);color:var(--brand-d)}
+.hero-badge .bic svg{width:22px;height:22px}
+.hero-badge .bn{font-family:"Anuphan";font-weight:700;font-size:20px;line-height:1}
+.hero-badge .bl{font-size:12px;color:var(--muted)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{order:-1}
+  .hero-visual .ph{height:300px}
+  .hero-visual .ph-slot{height:300px}
+  .hero-badge.b1{left:8px}.hero-badge.b2{right:8px}
+}
+
+/* ---------- placeholders ---------- */
+.ph{
+  position:relative;width:100%;border-radius:var(--radius);overflow:hidden;
+  background:
+    repeating-linear-gradient(135deg,var(--surface-2),var(--surface-2) 13px,oklch(0.93 0.016 68) 13px,oklch(0.93 0.016 68) 26px);
+  border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--muted);
+}
+.ph::after{
+  content:attr(data-label);
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.02em;
+  background:oklch(0.99 0.006 84 / 0.92);color:var(--ink-soft);
+  padding:7px 13px;border-radius:8px;border:1px solid var(--line);
+  text-align:center;max-width:84%;line-height:1.45;box-shadow:var(--shadow-sm);
+}
+.ph.dark{background:repeating-linear-gradient(135deg,var(--dark-2),var(--dark-2) 13px,oklch(0.34 0.024 54) 13px,oklch(0.34 0.024 54) 26px);border-color:oklch(0.4 0.02 54)}
+.ph.dark::after{background:oklch(0.22 0.02 56 / 0.9);color:var(--on-dark-soft);border-color:oklch(0.4 0.02 54)}
+
+/* ---------- section heading ---------- */
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-tag{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-d);font-weight:500;margin-bottom:14px;display:block}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-0.015em}
+.sec-head p{font-size:17px;color:var(--ink-soft);margin-top:16px;font-weight:300}
+
+/* ---------- services ---------- */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:820px){.services{grid-template-columns:1fr}}
+.svc{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s;
+  display:flex;flex-direction:column;
+}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.svc .ph{height:200px;border-radius:0;border:none;border-bottom:1px solid var(--line)}
+.svc .ph-slot{display:block;width:100%;height:200px;border-bottom:1px solid var(--line)}
+.svc-body{padding:30px 30px 32px}
+.svc .tagrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.svc .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
+.svc.buy .ic{background:var(--brand-wash);color:var(--brand-d)}
+.svc.sell .ic{background:var(--eco-wash);color:var(--eco)}
+.svc .ic svg{width:24px;height:24px}
+.svc h3{font-size:23px;font-weight:600}
+.svc p{color:var(--ink-soft);margin:6px 0 20px;font-weight:300;font-size:15.5px}
+.svc ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
+.svc li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--ink-soft)}
+.svc li svg{width:19px;height:19px;flex:none;margin-top:2px;color:var(--brand)}
+.svc.sell li svg{color:var(--eco)}
+.svc .btn{align-self:flex-start;margin-top:auto}
+
+/* ---------- stats ---------- */
+.stats-band{background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
+.stats-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,oklch(0.655 0.155 50 / 0.18),transparent 55%)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative;z-index:1}
+@media(max-width:820px){.stats-grid{grid-template-columns:1fr 1fr;gap:36px 24px}}
+.stat{text-align:center}
+.stat .num{font-family:"Anuphan";font-weight:700;font-size:clamp(38px,5vw,56px);line-height:1;color:var(--on-dark);letter-spacing:-0.02em}
+.stat .num .suf{color:var(--brand);margin-left:2px}
+.stat .lbl{margin-top:12px;font-size:15px;color:var(--on-dark-soft);font-weight:300}
+.stats-note{text-align:center;margin-top:46px;font-size:13px;color:var(--on-dark-soft);position:relative;z-index:1;opacity:.7}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.about-visual{position:relative}
+.about-visual .ph{height:460px}
+.about-visual .ph-slot{display:block;width:100%;height:460px}
+@media(max-width:900px){.about-visual .ph-slot{height:320px}}
+@media(max-width:900px){.about-visual .ph{height:320px}}
+.about-stamp{
+  position:absolute;right:-18px;bottom:-18px;background:var(--brand);color:#fff;
+  border-radius:18px;padding:22px 26px;box-shadow:var(--shadow-lg);text-align:center;
+}
+.about-stamp .y{font-family:"Anuphan";font-weight:700;font-size:34px;line-height:1}
+.about-stamp .t{font-size:13px;opacity:.92;margin-top:3px}
+.about-text h2{font-size:clamp(27px,3.4vw,38px);font-weight:700;margin-bottom:20px}
+.about-text p{color:var(--ink-soft);font-size:16.5px;margin-bottom:18px;font-weight:300}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+@media(max-width:520px){.about-points{grid-template-columns:1fr}}
+.about-points .ap{display:flex;gap:13px;align-items:flex-start}
+.about-points .ap .ic{width:42px;height:42px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--brand-d);flex:none}
+.about-points .ap .ic svg{width:21px;height:21px}
+.about-points .ap b{font-family:"Anuphan";font-weight:600;font-size:15.5px;display:block}
+.about-points .ap span{font-size:13.5px;color:var(--muted)}
+
+/* ---------- process ---------- */
+.proc-band{background:var(--surface-2)}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+@media(max-width:900px){.proc{grid-template-columns:1fr 1fr;gap:30px 24px}}
+@media(max-width:520px){.proc{grid-template-columns:1fr}}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;box-shadow:var(--shadow-sm)}
+.step .n{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:14px;color:var(--brand-d);background:var(--brand-wash);width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:20px}
+.step .ic{color:var(--ink);margin-bottom:14px}
+.step .ic svg{width:30px;height:30px}
+.step h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--ink-soft);font-weight:300}
+
+/* ---------- gallery ---------- */
+.gal-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.chip{
+  font-family:"IBM Plex Sans Thai";font-weight:500;font-size:14.5px;
+  padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-soft);cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-d)}
+.chip.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.gal-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.gal-grid{grid-template-columns:1fr}}
+.gal-item{position:relative;border-radius:var(--radius);overflow:hidden;transition:opacity .3s,transform .3s}
+.gal-item .ph{height:230px;border-radius:0}
+.gal-item.tall .ph{height:230px}
+.gal-item img{width:100%;height:230px;object-fit:cover;display:block}
+.gal-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 18px;
+  background:linear-gradient(to top,oklch(0.22 0.02 56 / 0.82),transparent);
+  color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.gal-cap b{font-family:"Anuphan";font-weight:600;font-size:15px}
+.gal-cap span{font-size:12px;background:oklch(0.99 0.01 80 / 0.22);padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.gal-item.hide{display:none}
+
+/* ---------- testimonial strip ---------- */
+.quote-band{background:var(--brand-wash)}
+.quote{max-width:820px;margin:0 auto;text-align:center}
+.quote .mark{font-family:"Anuphan";font-size:68px;color:var(--brand);line-height:0.6;font-weight:700}
+.quote p{font-family:"Anuphan";font-weight:500;font-size:clamp(21px,2.8vw,30px);line-height:1.42;color:var(--ink);margin:18px 0 26px;letter-spacing:-0.01em}
+.quote .who{display:flex;align-items:center;justify-content:center;gap:13px}
+.quote .av{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:"Anuphan";font-weight:700}
+.quote .who b{font-family:"Anuphan";font-weight:600;font-size:16px;display:block;text-align:left}
+.quote .who span{font-size:13px;color:var(--muted)}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;align-items:start}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+.contact-info h2{font-size:clamp(27px,3.4vw,38px);font-weight:700;margin-bottom:16px}
+.contact-info p.sub{color:var(--ink-soft);font-size:16.5px;margin-bottom:30px;font-weight:300}
+.cinfo-list{display:flex;flex-direction:column;gap:18px;margin-bottom:32px}
+.cinfo{display:flex;gap:15px;align-items:flex-start}
+.cinfo .ic{width:48px;height:48px;border-radius:13px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand-d);flex:none;box-shadow:var(--shadow-sm)}
+.cinfo .ic svg{width:22px;height:22px}
+.cinfo .lbl{font-size:13px;color:var(--muted);margin-bottom:2px}
+.cinfo .val{font-family:"Anuphan";font-weight:600;font-size:17px}
+.cinfo .val.sm{font-size:15px;font-weight:500}
+.hours{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 20px}
+.hours .hr{display:flex;justify-content:space-between;font-size:14.5px;padding:5px 0;color:var(--ink-soft)}
+.hours .hr b{font-family:"Anuphan";font-weight:500;color:var(--ink)}
+
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow-md)}
+.form-card h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.form-card .fnote{font-size:14px;color:var(--muted);margin-bottom:24px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:7px;color:var(--ink-soft)}
+.field label .req{color:var(--brand-d)}
+.field input,.field select,.field textarea{
+  width:100%;font-family:inherit;font-size:15.5px;color:var(--ink);
+  padding:13px 15px;border:1.5px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--bg);transition:border-color .18s,box-shadow .18s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--brand);box-shadow:0 0 0 3px oklch(0.655 0.155 50 / 0.15);
+}
+.field textarea{resize:vertical;min-height:96px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.field-row{grid-template-columns:1fr}}
+.form-card .btn{width:100%;justify-content:center;margin-top:6px}
+.form-success{display:none;text-align:center;padding:24px 10px}
+.form-success.show{display:block}
+.form-success .ck{width:64px;height:64px;border-radius:50%;background:var(--eco-wash);color:var(--eco);display:grid;place-items:center;margin:0 auto 18px}
+.form-success .ck svg{width:34px;height:34px}
+.form-success h3{font-size:22px;margin-bottom:8px}
+.form-success p{color:var(--ink-soft);font-weight:300}
+
+/* ---------- footer ---------- */
+.footer{background:var(--dark);color:var(--on-dark-soft);padding:64px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:44px;border-bottom:1px solid oklch(0.4 0.02 54)}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr;gap:34px}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.footer .brand{color:var(--on-dark);margin-bottom:16px}
+.footer .brand small{color:var(--on-dark-soft)}
+.foot-about{font-size:14.5px;line-height:1.7;font-weight:300;max-width:300px}
+.foot-col h4{font-family:"Anuphan";font-weight:600;font-size:15px;color:var(--on-dark);margin-bottom:18px}
+.foot-col a,.foot-col p{display:block;font-size:14.5px;margin-bottom:11px;color:var(--on-dark-soft);font-weight:300;transition:color .15s}
+.foot-col a:hover{color:var(--brand)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;flex-wrap:wrap;gap:12px}
+.social{display:flex;gap:10px}
+.social a{width:38px;height:38px;border-radius:10px;border:1px solid oklch(0.4 0.02 54);display:grid;place-items:center;color:var(--on-dark-soft);transition:.18s}
+.social a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.social a svg{width:18px;height:18px}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* floating quote button */
+.fab{
+  position:fixed;right:22px;bottom:22px;z-index:50;
+  display:flex;align-items:center;gap:9px;
+  background:var(--brand);color:#fff;font-family:"Anuphan";font-weight:600;font-size:15px;
+  padding:14px 20px;border-radius:999px;box-shadow:0 10px 28px oklch(0.655 0.155 50 / 0.45);
+  transition:transform .2s;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;
+}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{transform:translateY(-3px)}
+.fab svg{width:20px;height:20px}
+@media(max-width:520px){.fab span{display:none}.fab{padding:16px}}
+</style>
+<script>
+// localStorage shim: persists dropped images when opened directly in a browser (no design-tool runtime)
+if (!window.omelette) {
+  var LS_KEY = 'tswy-image-slots';
+  window.omelette = {
+    writeFile: function(name, data) {
+      try { localStorage.setItem(LS_KEY, data); } catch(e) {}
+    }
+  };
+  var _stored = (function(){ try { return localStorage.getItem(LS_KEY); } catch(e){ return null; } })();
+  if (_stored) {
+    var _origFetch = window.fetch;
+    window.fetch = function(url) {
+      if (typeof url === 'string' && url.indexOf('.image-slots.state.json') !== -1) {
+        return Promise.resolve(new Response(_stored, { status: 200, headers: {'Content-Type':'application/json'} }));
+      }
+      return _origFetch.apply(this, arguments);
+    };
+  }
+}
+</script>
+<script src="image-slot.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#top" class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="#d9752f" stroke-width="4"/><g stroke="#d9752f" stroke-width="2.4" stroke-linecap="round" opacity="0.45"><line x1="24" y1="24" x2="36.5" y2="24"/><line x1="24" y1="24" x2="30.25" y2="34.83"/><line x1="24" y1="24" x2="17.75" y2="34.83"/><line x1="24" y1="24" x2="11.5" y2="24"/><line x1="24" y1="24" x2="17.75" y2="13.17"/><line x1="24" y1="24" x2="30.25" y2="13.17"/></g><circle cx="24" cy="24" r="6.4" fill="#4f7d5f"/><circle cx="24" cy="24" r="2.1" fill="#faf6f0"/></svg>
+        </span>
+        <span>ทรัพย์สุวรรณยานยนต์<small>รับซื้อรถ · ตัดซากรถ · อะไหล่</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">บริการ</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#process">ขั้นตอน</a>
+        <a href="#gallery">ผลงาน</a>
+        <a href="#contact">ติดต่อ</a>
+      </div>
+      <div class="nav-cta">
+        <a href="tel:0979237378" class="btn btn-ghost btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          097-923-7378
+        </a>
+        <a href="#contact" class="btn btn-primary btn-sm">ขอใบเสนอราคา</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="เมนู"><span></span></button>
+    </nav>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">บริการ</a>
+  <a href="#about">เกี่ยวกับเรา</a>
+  <a href="#process">ขั้นตอนการทำงาน</a>
+  <a href="#gallery">ผลงานที่ผ่านมา</a>
+  <a href="#contact">ติดต่อเรา</a>
+  <a href="#contact" class="btn btn-primary">ขอใบเสนอราคาฟรี</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+<h1>รับซื้อ<span class="hl">รถมือสอง</span><br>และ<span class="hl">ซากรถ</span> ให้ราคาดี จ่ายสด</h1>
+        <p class="lead">เราซื้อรถทุกสภาพ ทั้งที่ใช้งานได้และซากรถ นำมาแยกชิ้นส่วนอย่างเป็นระบบ เพื่อนำกลับมาใช้ใหม่ — ประเมินราคาฟรี รับถึงที่ โอนเงินทันที</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">
+            ขายรถให้เรา
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#services" class="btn btn-ghost">ดูอะไหล่ที่จำหน่าย</a>
+        </div>
+        <div class="hero-trust">
+          <div class="ht">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+            <div><b>จ่ายเงินสด</b><span>โอนทันทีหน้างาน</span></div>
+          </div>
+          <div class="ht">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <div><b>ประเมินฟรี</b><span>ไม่มีค่าใช้จ่าย</span></div>
+          </div>
+          <div class="ht">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></span>
+            <div><b>รับถึงที่</b><span>บริการยกซากฟรี</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <image-slot id="hero-yard" class="ph-slot" shape="rounded" radius="22" src="img-hero.webp" placeholder="ลากรูปหน้าโรงงาน / ลานจอดรถมาวางที่นี่"></image-slot>
+        <div class="hero-badge b1">
+          <span class="bic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span>
+          <div><div class="bn">100%</div><div class="bl">นำกลับมาใช้ใหม่</div></div>
+        </div>
+        <div class="hero-badge b2">
+          <span class="bic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <div><div class="bn">ราคาดี</div><div class="bl">ประเมินตามจริง</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-tag">บริการของเรา</span>
+      <h2>ครบวงจร ตั้งแต่รับซื้อ จนถึงจำหน่ายอะไหล่</h2>
+      <p>ไม่ว่าคุณจะมีรถอยากขาย หรือกำลังตามหาอะไหล่คุณภาพในราคาคุ้มค่า เราพร้อมดูแลคุณ</p>
+    </div>
+    <div class="services">
+      <div class="svc buy reveal">
+        <image-slot id="svc-buy" class="ph-slot" shape="rect" src="img-svc-buy.webp" placeholder="ลากรูปรับซื้อรถ / พนักงานประเมินราคารถ"></image-slot>
+        <div class="svc-body">
+          <div class="tagrow">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h2.5a1.5 1.5 0 0 0 1.5-1.5v-3.2a1 1 0 0 0-.3-.7l-3.5-3.4a1 1 0 0 0-.7-.3H14m0 0V5a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></span>
+            <h3>รับซื้อรถ &amp; ซากรถ</h3>
+          </div>
+          <p>รับซื้อรถยนต์ทุกยี่ห้อ ทุกสภาพ ทั้งที่ยังใช้งานได้และซากรถที่ผุพัง อุบัติเหตุ น้ำท่วม หรือจอดทิ้งไว้นาน</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>รถเก๋ง กระบะ รถตู้ รถบรรทุก</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>รถอุบัติเหตุ / น้ำท่วม / เครื่องเสีย</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ประเมินราคาให้ฟรี พร้อมบริการรับถึงที่</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>เอกสารถูกต้อง โอนเงินสดทันที</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">ขอประเมินราคา</a>
+        </div>
+      </div>
+      <div class="svc sell reveal">
+        <image-slot id="svc-sell" class="ph-slot" shape="rect" src="img-svc-sell.webp" placeholder="ลากรูปคลังอะไหล่ / ชั้นวางเครื่องยนต์"></image-slot>
+        <div class="svc-body">
+          <div class="tagrow">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span>
+            <h3>จำหน่ายอะไหล่ &amp; วัสดุ</h3>
+          </div>
+          <p>อะไหล่มือสองคุณภาพดี ผ่านการตรวจเช็ก พร้อมวัสดุรีไซเคิลแยกประเภท ในราคาที่คุ้มค่ากว่าของใหม่</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>เครื่องยนต์ เกียร์ ช่วงล่าง</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>อะไหล่ตัวถัง ไฟ กระจก ภายใน</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>เศษเหล็ก ทองแดง อลูมิเนียม</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>มีรับประกัน เปลี่ยน-คืนได้</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">สอบถามอะไหล่</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="section stats-band">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span data-count="15">0</span><span class="suf">+</span></div><div class="lbl">ปีของประสบการณ์</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="12000">0</span><span class="suf">+</span></div><div class="lbl">คันที่รับซื้อแล้ว</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="50000">0</span><span class="suf">+</span></div><div class="lbl">ชิ้นอะไหล่ส่งมอบ</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="98">0</span><span class="suf">%</span></div><div class="lbl">ลูกค้าพึงพอใจ</div></div>
+    </div>
+    <p class="stats-note">* ตัวเลขเป็นตัวอย่าง — ปรับให้ตรงกับข้อมูลจริงของบริษัทได้</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <image-slot id="about-team" class="ph-slot" shape="rounded" radius="16" src="img-about.webp" placeholder="ลากรูปทีมงาน / โรงงานของบริษัท"></image-slot>
+
+      </div>
+      <div class="about-text reveal">
+        <span class="sec-tag">เกี่ยวกับเรา</span>
+        <h2>ผู้เชี่ยวชาญด้านการรับซื้อและแยกชิ้นส่วนรถยนต์</h2>
+        <p>ทรัพย์สุวรรณยานยนต์ เริ่มต้นจากธุรกิจครอบครัวเล็ก ๆ ที่มีความตั้งใจเดียว — ให้รถยนต์ที่หมดอายุการใช้งานได้กลับมามีคุณค่าอีกครั้ง ด้วยความซื่อตรงและให้ราคาที่เป็นธรรม</p>
+        <p>วันนี้เราเติบโตเป็นโรงแยกชิ้นส่วนรถยนต์ที่ได้รับความไว้วางใจ ทำงานอย่างเป็นระบบ ถูกต้องตามกฎหมาย และใส่ใจสิ่งแวดล้อมในทุกขั้นตอน</p>
+        <div class="about-points">
+          <div class="ap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span><div><b>ถูกต้องตามกฎหมาย</b><span>เอกสารครบ โปร่งใส</span></div></div>
+          <div class="ap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span><div><b>ใส่ใจสิ่งแวดล้อม</b><span>รีไซเคิล 100%</span></div></div>
+          <div class="ap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>ทีมงานมืออาชีพ</b><span>ชำนาญ ประสบการณ์สูง</span></div></div>
+          <div class="ap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><b>รวดเร็ว ตรงเวลา</b><span>นัดดูรถภายใน 24 ชม.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section proc-band" id="process">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-tag">ขั้นตอนการทำงาน</span>
+      <h2>ขายรถกับเราง่าย ใน 4 ขั้นตอน</h2>
+      <p>โปร่งใสทุกขั้นตอน ตั้งแต่ติดต่อจนถึงรับเงิน</p>
+    </div>
+    <div class="proc">
+      <div class="step reveal">
+        <div class="n">01</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+        <h3>ติดต่อแจ้งข้อมูลรถ</h3>
+        <p>โทร แชต หรือกรอกฟอร์ม พร้อมส่งรูปและรายละเอียดรถให้เรา</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">02</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12.5 11 4l2 2 8.5-8.5"/><path d="M3 9v12h18M7 16l3-3 2 2 4-4 2 2"/></svg></div>
+        <h3>ประเมินราคา &amp; นัดดูรถ</h3>
+        <p>ทีมงานตีราคาตามจริง แจ้งราคาชัดเจน นัดเข้าดูถึงที่</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">03</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="7" cy="15" r="1.2"/></svg></div>
+        <h3>ตกลงราคา รับเงินสด</h3>
+        <p>พอใจราคา จัดการเอกสารให้ครบ โอนเงินทันทีหน้างาน</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">04</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h3>แยกชิ้นส่วน &amp; รีไซเคิล</h3>
+        <p>นำรถเข้าโรงแยกชิ้นส่วนอย่างเป็นระบบ คัดอะไหล่และวัสดุกลับมาใช้ใหม่</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">ผลงานที่ผ่านมา</span>
+      <h2>ภาพบรรยากาศและผลงานของเรา</h2>
+      <p>คัดเลือกภาพจากงานจริง ตั้งแต่รถที่รับซื้อ การแยกชิ้นส่วน จนถึงคลังอะไหล่</p>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="sec-tag">ติดต่อเรา</span>
+        <h2>ขอใบเสนอราคา หรือสอบถามอะไหล่</h2>
+        <p class="sub">กรอกแบบฟอร์ม หรือติดต่อเราโดยตรง ทีมงานพร้อมให้บริการและประเมินราคาให้ฟรี</p>
+        <div class="cinfo-list">
+          <div class="cinfo">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+            <div><div class="lbl">โทรศัพท์ / Line</div><div class="val">097-923-7378</div></div>
+          </div>
+          <div class="cinfo">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="lbl">ที่ตั้งโรงงาน</div><div class="val sm">103/4 ม.4 ต.บึงบอน อ.หนองเสือ จ.ปทุมธานี 12170</div></div>
+          </div>
+        </div>
+        <div class="hours">
+          <div class="hr"><b>เปิดบริการทุกวัน</b><span>08:00 – 18:00 น.</span></div>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <form id="quoteForm" novalidate>
+          <input type="hidden" name="access_key" value="8b489d23-0eb0-474d-a1f9-8562f4efbe6e" />
+          <input type="hidden" name="subject" value="ขอใบเสนอราคา — ทรัพย์สุวรรณยานยนต์" />
+          <input type="hidden" name="from_name" value="เว็บไซต์ ทรัพย์สุวรรณยานยนต์" />
+          <h3>กรอกข้อมูลเพื่อขอใบเสนอราคา</h3>
+          <p class="fnote">เราจะติดต่อกลับโดยเร็วที่สุดในเวลาทำการ</p>
+          <div class="field-row">
+            <div class="field"><label>ชื่อ-นามสกุล <span class="req">*</span></label><input type="text" name="name" placeholder="เช่น สมชาย ใจดี" required /></div>
+            <div class="field"><label>เบอร์โทรศัพท์ <span class="req">*</span></label><input type="tel" name="phone" placeholder="08X-XXX-XXXX" required /></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>เรื่องที่ต้องการ <span class="req">*</span></label>
+              <select name="topic" required>
+                <option value="">— เลือก —</option>
+                <option>ขายรถ / ซากรถ</option>
+                <option>สอบถามอะไหล่</option>
+                <option>ขายเศษเหล็ก/ทองแดง</option>
+                <option>อื่น ๆ</option>
+              </select>
+            </div>
+            <div class="field"><label>ยี่ห้อ / รุ่นรถ</label><input type="text" name="car" placeholder="เช่น Toyota Vios ปี 2012" /></div>
+          </div>
+          <div class="field"><label>รายละเอียดเพิ่มเติม</label><textarea name="detail" placeholder="สภาพรถ / อะไหล่ที่ต้องการ / พื้นที่จังหวัด"></textarea></div>
+          <button type="submit" class="btn btn-primary">
+            ส่งคำขอใบเสนอราคา
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>ส่งคำขอเรียบร้อยแล้ว!</h3>
+          <p>ขอบคุณที่ติดต่อทรัพย์สุวรรณยานยนต์<br>ทีมงานจะติดต่อกลับโดยเร็วที่สุดครับ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="#faf6f0" stroke-width="4"/><g stroke="#faf6f0" stroke-width="2.4" stroke-linecap="round" opacity="0.4"><line x1="24" y1="24" x2="36.5" y2="24"/><line x1="24" y1="24" x2="30.25" y2="34.83"/><line x1="24" y1="24" x2="17.75" y2="34.83"/><line x1="24" y1="24" x2="11.5" y2="24"/><line x1="24" y1="24" x2="17.75" y2="13.17"/><line x1="24" y1="24" x2="30.25" y2="13.17"/></g><circle cx="24" cy="24" r="6.4" fill="#faf6f0"/><circle cx="24" cy="24" r="2.1" fill="#3a322c"/></svg>
+          </span>
+          <span>ทรัพย์สุวรรณยานยนต์<small>รับซื้อรถ · ตัดซากรถ · อะไหล่</small></span>
+        </div>
+        <p class="foot-about">รับซื้อรถมือสองและซากรถทุกสภาพ แยกชิ้นส่วนอย่างเป็นระบบเพื่อนำกลับมาใช้ใหม่ ให้ราคาเป็นธรรม โปร่งใส ถูกต้องตามกฎหมาย</p>
+      </div>
+      <div class="foot-col">
+        <h4>บริการ</h4>
+        <a href="#services">รับซื้อรถ &amp; ซากรถ</a>
+        <a href="#services">จำหน่ายอะไหล่</a>
+        <a href="#services">เศษเหล็ก / ทองแดง</a>
+        <a href="#process">ขั้นตอนการขายรถ</a>
+      </div>
+      <div class="foot-col">
+        <h4>บริษัท</h4>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#gallery">ผลงานที่ผ่านมา</a>
+        <a href="#contact">ติดต่อเรา</a>
+      </div>
+      <div class="foot-col">
+        <h4>ติดต่อ</h4>
+        <p>โทร: 097-923-7378</p>
+        <p>103/4 ม.4 ต.บึงบอน อ.หนองเสือ<br>จ.ปทุมธานี 12170</p>
+        <div class="social" style="margin-top:8px">
+          <a href="https://www.facebook.com/profile.php?id=61590439592301" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Line"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.6 7.4 8.5 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-5C22.6 5.7 18 2 12 2Z"/></svg></a>
+          <a href="tel:0979237378" aria-label="โทร"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2568 ทรัพย์สุวรรณยานยนต์ · สงวนลิขสิทธิ์</span>
+      <span>ออกแบบเว็บไซต์เพื่อความน่าเชื่อถือของธุรกิจ</span>
+    </div>
+  </div>
+</footer>
+
+<!-- floating CTA -->
+<a href="#contact" class="fab" id="fab">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>ขอใบเสนอราคา</span>
+</a>
+
+<script>
+// ============================================================
+// แกลเลอรีผลงาน — เพิ่ม/ลดรูปได้ที่นี่
+// วิธีเพิ่มรูป:
+//   1. อัปโหลดรูปเข้า Google Drive folder เดิม
+//   2. คลิกขวา → Share → "Anyone with the link"
+//   3. คัดลอก link เช่น: https://drive.google.com/file/d/XXXXX/view
+//   4. เพิ่ม "XXXXX" ลงใน GALLERY_IDS ด้านล่าง
+// ============================================================
+var GALLERY_IDS = [
+  "14BvhFqp9ZcDsxhS9OCOvYIbWxwj4fm2z",
+  "16In0qfi0aZqPzxAmY7ion41hPkV0gWVf",
+  "19D7-F384I4u5tlPdOU6EMhwOqhvG4O4d",
+  "1IJ8snZsphxVNZlRh0ZGlGfD_tHhPeTB8",
+  "1sPz9-M3PWHMxSS2hsIhKma656sQ2xi0c",
+  "1ywokw9KucUtSKjAqQMJyZOBHIG7Ldc-u",
+  "1Vq0kAEEZ5-2OyNS5VvIJtbtTYHzJ-NO-"
+];
+
+(function(){
+  var grid = document.getElementById('galGrid');
+  grid.innerHTML = GALLERY_IDS.map(function(id){
+    return '<div class="gal-item reveal">' +
+      '<img src="https://lh3.googleusercontent.com/d/' + id + '" ' +
+           'alt="ผลงาน" loading="lazy" ' +
+           'onerror="this.closest(\'.gal-item\').style.display=\'none\'">' +
+      '</div>';
+  }).join('');
+})();
+</script>
+
+<script>
+(function(){
+  // header shadow on scroll + fab
+  var header=document.getElementById('header'), fab=document.getElementById('fab');
+  function onScroll(){
+    var y=window.scrollY;
+    header.classList.toggle('scrolled', y>10);
+    fab.classList.toggle('show', y>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // mobile menu
+  var ham=document.getElementById('hamburger'), mm=document.getElementById('mobileMenu');
+  ham.addEventListener('click',function(){
+    var open=ham.classList.toggle('open');mm.classList.toggle('show',open);
+  });
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('open');mm.classList.remove('show');});});
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  // safety fallback: never leave content permanently hidden if the observer doesn't fire
+  setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in');});},700);
+
+  // count up
+  function fmt(n){return n.toLocaleString('en-US');}
+  var counted=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target, target=+el.getAttribute('data-count'), dur=1600, t0=null;
+      function tick(ts){
+        if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);
+        var eased=1-Math.pow(1-p,3);
+        el.textContent=fmt(Math.floor(eased*target));
+        if(p<1)requestAnimationFrame(tick);else el.textContent=fmt(target);
+      }
+      requestAnimationFrame(tick);counted.unobserve(el);
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){counted.observe(el);});
+
+  // form submit → Web3Forms
+  var form=document.getElementById('quoteForm'), success=document.getElementById('formSuccess');
+  var submitBtn=form.querySelector('button[type=submit]');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    form.querySelectorAll('[required]').forEach(function(f){
+      if(!f.value.trim()){f.style.borderColor='var(--brand)';ok=false;}
+      else f.style.borderColor='';
+    });
+    if(!ok)return;
+    submitBtn.disabled=true;
+    submitBtn.textContent='กำลังส่ง…';
+    var data=new FormData(form);
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:data})
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(res.success){
+          form.style.display='none';success.classList.add('show');
+        } else {
+          alert('เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง หรือโทร 097-923-7378');
+          submitBtn.disabled=false;submitBtn.textContent='ส่งคำขอใบเสนอราคา';
+        }
+      })
+      .catch(function(){
+        alert('ไม่สามารถส่งได้ กรุณาโทร 097-923-7378 โดยตรง');
+        submitBtn.disabled=false;submitBtn.textContent='ส่งคำขอใบเสนอราคา';
+      });
+  });
+})();
+</script>
+
+</body>
+</html>
